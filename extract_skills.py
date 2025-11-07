@@ -1,30 +1,19 @@
 # file: extract_skills.py
-import spacy
-from spacy.matcher import PhraseMatcher
+from keybert import KeyBERT
 
-# Load small English model
-nlp = spacy.load("en_core_web_sm")
+# Initialize KeyBERT model
+kw_model = KeyBERT()
 
-# Expanded and customizable skill list
-SKILL_LIST = [
-    "Python", "SQL", "Machine Learning", "Deep Learning",
-    "Data Analysis", "Natural Language Processing", "NLP",
-    "TensorFlow", "Keras", "PyTorch", "Excel", "Statistics",
-    "Power BI", "Tableau", "AWS", "Azure", "Spark"
-]
-
-# Create PhraseMatcher for exact phrase/word matching
-matcher = PhraseMatcher(nlp.vocab, attr="LOWER")
-patterns = [nlp.make_doc(skill) for skill in SKILL_LIST]
-matcher.add("SKILLS", patterns)
-
-def extract_skills(text):
-    """Extracts both single-word and multi-word skills from text."""
-    doc = nlp(text)
-    matches = matcher(doc)
-    found = set()
-    for match_id, start, end in matches:
-        span = doc[start:end]
-        found.add(span.text)
-    return list(found)
-
+def extract_skills(text, top_n=15):
+    """
+    Extracts key phrases/skills from any resume or job description.
+    Works for all domains.
+    """
+    keywords = kw_model.extract_keywords(
+        text,
+        keyphrase_ngram_range=(1, 3),
+        stop_words='english',
+        top_n=top_n
+    )
+    # Return only the keyword strings
+    return [kw[0] for kw in keywords]
