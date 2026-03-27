@@ -1,14 +1,21 @@
 # AI Resume Screener
 
-A Streamlit-based app that ranks resumes against a job description using embeddings and extracts skills.
+## Overview
+An NLP-powered resume screening system that ranks resumes 
+against job descriptions using semantic similarity.
 
 ## Features
-- Upload PDF/DOCX resumes
-- Rank resumes based on similarity to job description
-- Extract and compare skills
-- Summarize why a resume matches the job description
+-  Supports PDF and DOCX resume uploads
+-  Extracts top 15 keywords using KeyBERT
+-  Ranks resumes using Sentence-BERT cosine similarity
+-  Generates candidate-job fit explanations using DistilBART
+-  Flags missing keywords against job requirements
 
-## Installation
-1. Clone the repository:
-   git clone https://github.com/<hiba-khan>/AI-Resume-Screener.git
-   cd AI-Resume-Screener
+## Tech Stack
+- Python, Streamlit
+- Sentence-BERT, HuggingFace Transformers
+- KeyBERT, PyMuPDF, python-docx
+
+## How to Run
+pip install -r requirements.txt
+streamlit run app.py
