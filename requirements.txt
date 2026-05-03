@@ -5,3 +5,4 @@ transformers
 spacy
 python-docx
 PyMuPDF
+keybert
